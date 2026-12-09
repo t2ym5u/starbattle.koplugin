@@ -146,11 +146,21 @@ function StarBattleScreen:onUndo()
 end
 
 function StarBattleScreen:onReveal()
+    -- Not the player's solve: kept out of the records (solveRecord).
+    self.board.revealed_by_player = true
     self.board:reveal()
     self.board_widget:refresh()
     self:updateStatus(_("Solution revealed."))
     self.plugin:saveState(self.board:serialize())
     self:refreshActionBar()
+end
+
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; Reveal marks the board won, so a revealed
+-- board (flagged by onReveal) or a hint keeps it out of the records.
+function StarBattleScreen:solveRecord()
+    if not self.board.won then return nil end
+    return { size = T("%1×%1", self.board.n), assisted = self.board.revealed_by_player or nil }
 end
 
 function StarBattleScreen:isRoundOver()

@@ -2,5 +2,5 @@ local _ = require("gettext")
 return {
     fullname    = _("Star Battle"),
     description = _("Place stars with one per row/col/region"),
-    version     = "1.7.8",
+    version     = "1.8.0",
 }
